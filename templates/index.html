@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentryPi - Autonomous Face Recognition Security System</title>
+    <!-- Google Fonts for premium modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Premium Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard Top Header Bar -->
+        <header class="dashboard-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="logo-pulse"></span>
+                    <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>SENTRY<span>PI</span></h1>
+                    <p class="subtitle">Autonomous AI Surveillance System</p>
+                </div>
+            </div>
+
+            <!-- Global Status Telemetries -->
+            <div class="header-telemetry">
+                <div class="system-power-control">
+                    <span class="status-label" id="system-status-text">SYSTEM INACTIVE</span>
+                    <label class="switch">
+                        <input type="checkbox" id="system-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Monitor Feed & Face Directory -->
+            <section class="grid-column left-column">
+                
+                <!-- Live Video Feed Stream Monitor Box -->
+                <div class="dashboard-card glass-panel monitor-card">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <span class="dot-blinking green-pulse" id="camera-pulse"></span>
+                            <h2>LIVE CAMERA FEED</h2>
+                        </div>
+                        <div class="card-badges">
+                            <span class="badge" id="camera-badge">INITIALIZING...</span>
+                        </div>
+                    </div>
+                    <div class="monitor-feed-container">
+                        <div class="cyber-overlay"></div>
+                        <!-- MJPEG Stream Source -->
+                        <img src="/video_feed" alt="Security Camera Feed" id="video-feed" class="live-stream-img">
+                        <div class="camera-reconnecting-overlay" id="camera-error-overlay" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Camera connection error. Retrying...</p>
+                            <span class="error-msg-sub" id="camera-error-msg"></span>
+                        </div>
+                    </div>
+                    <div class="monitor-controls">
+                        <button class="btn btn-secondary flex-1" id="simulate-intruder-btn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            Simulate Threat
+                        </button>
+                        <button class="btn btn-indigo" id="open-settings-btn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            Configure Sentry
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Face Enrollment Panel -->
+                <div class="dashboard-card glass-panel database-card">
+                    <div class="card-tabs">
+                        <button class="tab-link active" data-tab="faces-list-tab">Enrolled Database</button>
+                        <button class="tab-link" data-tab="face-enroll-tab">Register Face</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="faces-list-tab">
+                        <div class="faces-grid-container scrollbar-styled">
+                            <div class="faces-grid" id="known-faces-grid">
+                                <!-- Dynamically Rendered -->
+                                <div class="empty-state">
+                                    <p>Querying enrolled faces database...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="face-enroll-tab">
+                        <form id="enroll-face-form" class="enrollment-form">
+                            <div class="form-group">
+                                <label for="enroll-name">Profile Holder Name</label>
+                                <input type="text" id="enroll-name" placeholder="Enter Full Name (e.g. Jane Doe)" required autocomplete="off">
+                            </div>
+                            
+                            <!-- Premium Drag-and-drop Image Upload Container -->
+                            <div class="file-drag-container" id="drop-zone">
+                                <input type="file" id="enroll-image" accept="image/png, image/jpeg, image/jpg" required style="display: none;">
+                                <div class="drag-contents" id="drop-contents">
+                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    <p class="drag-text">Drag & drop headshot photo here or <span>browse files</span></p>
+                                    <p class="drag-sub">Supports clear JPG, JPEG, or PNG headshots</p>
+                                </div>
+                                <div class="drag-preview" id="upload-preview-container" style="display: none;">
+                                    <img id="upload-preview" src="#" alt="Upload Preview">
+                                    <button type="button" class="btn-remove-file" id="btn-clear-upload">✖</button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="btn-enroll-submit">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                                Save Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Right Panel: Threat Log Timelines -->
+            <section class="grid-column right-column">
+                
+                <!-- Telemetry Counters Widget -->
+                <div class="telemetry-grid">
+                    <div class="telemetry-card glass-panel">
+                        <p class="telemetry-title">SENTRY STATE</p>
+                        <p class="telemetry-value active-color" id="stat-state">ACTIVE</p>
+                    </div>
+                    <div class="telemetry-card glass-panel">
+                        <p class="telemetry-title">PROFILES ENROLLED</p>
+                        <p class="telemetry-value" id="stat-enrolled">0</p>
+                    </div>
+                    <div class="telemetry-card glass-panel">
+                        <p class="telemetry-title">THREATS IDENTIFIED</p>
+                        <p class="telemetry-value threat-color" id="stat-threats">0</p>
+                    </div>
+                </div>
+
+                <!-- Incident Log timeline list -->
+                <div class="dashboard-card glass-panel logs-card flex-1">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <span class="pulse-danger glow-danger"></span>
+                            <h2>THREAT INCIDENT LOGS</h2>
+                        </div>
+                        <button class="btn btn-danger-link btn-xs" id="clear-all-alerts-btn">Clear All Logs</button>
+                    </div>
+                    <div class="logs-container scrollbar-styled" id="alerts-log-container">
+                        <!-- Dynamically Rendered Timelines -->
+                        <div class="empty-state">
+                            <p>Loading threat records database...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Configure Sentry Overlay Settings Modal Drawer -->
+    <div class="modal-overlay" id="settings-modal" style="display: none;">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h2>SYSTEM CONFIGURATION PANEL</h2>
+                <button class="close-modal-btn" id="close-settings-btn">✖</button>
+            </div>
+            
+            <form id="settings-form" class="settings-form-layout scrollbar-styled">
+                <div class="settings-section">
+                    <h3>📢 TELEGRAM INTEGRATION</h3>
+                    <p class="section-desc">Register your Telegram bot keys to trigger instantaneous intruder photo alerts.</p>
+                    
+                    <div class="form-group">
+                        <label for="settings-token">Telegram Bot API Token</label>
+                        <input type="password" id="settings-token" placeholder="Paste bot token from @BotFather" autocomplete="off">
+                        <span class="field-tip">Format: 123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settings-chatid">Telegram Chat ID</label>
+                        <input type="text" id="settings-chatid" placeholder="Paste your Telegram Chat or Group ID">
+                        <span class="field-tip">Can be a personal Chat ID or Group Chat ID (e.g. -100xxxxxxxxxx)</span>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary text-sm" id="btn-test-telegram">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        Test Connection (Send Snap)
+                    </button>
+                </div>
+
+                <div class="settings-divider"></div>
+
+                <div class="settings-section">
+                    <h3>⚙️ SURVEILLANCE RULES</h3>
+                    <p class="section-desc">Calibrate computer vision and alert firing rates to align with your processor constraints.</p>
+                    
+                    <div class="form-group">
+                        <div class="label-with-val">
+                            <label for="settings-cooldown">Telegram Cooldown Duration</label>
+                            <span class="val-badge" id="cooldown-val">60s</span>
+                        </div>
+                        <input type="range" id="settings-cooldown" min="10" max="600" step="5" value="60">
+                        <span class="field-tip">Minimum timeframe between consecutive Telegram notifications to throttle spam.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-with-val">
+                            <label for="settings-tolerance">Face Match Sensitivity</label>
+                            <span class="val-badge" id="tolerance-val">0.55</span>
+                        </div>
+                        <input type="range" id="settings-tolerance" min="0.3" max="0.8" step="0.01" value="0.55">
+                        <span class="field-tip">Lower values are stricter (fewer false matches, but may miss slightly occluded known faces). Standard: 0.55 - 0.6.</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settings-camera">Hardware Camera Index</label>
+                        <input type="number" id="settings-camera" min="0" max="10" step="1" value="0">
+                        <span class="field-tip">Index of webcam device (0 is typically standard built-in or USB webcam).</span>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-settings-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-indigo">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Save Configuration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Toast Notification Container -->
+    <div id="toast-container" class="toast-wrapper"></div>
+
+    <!-- Main JavaScript Application -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

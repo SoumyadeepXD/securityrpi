@@ -1,0 +1,36 @@
+# ====================================================================
+# Git Ignore Rules - SentryPi Surveillance System
+# ====================================================================
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# OS-specific temporary metadata files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Configuration and alert logs database indices (contain secret Telegram tokens & local logs)
+config.json
+alerts.json
+
+# Local capture assets database folders
+# Keep the folder structure using .gitkeep, but ignore files and snapshots
+known_faces/*
+!known_faces/.gitkeep
+
+alerts/*
+!alerts/.gitkeep
